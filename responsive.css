@@ -1,0 +1,262 @@
+/* Air Ideal 100 Years v3: responsive layer (v2 rules, with the v3 quote + video cards and recognition row). Loaded last.
+   1440 and up is the verified Figma layout and nothing here touches it (every rule sits in a max-width query,
+   except the menu button, which only exists below 1024).
+   Breakpoints (same as v1, DESIGN.md): 1024-1439 fluid, same layout · 768-1023 tablet, sections stack, menu panel · ≤767 mobile, one column.
+   The duct timeline is redrawn from the layout below 1440 by motion/duct.js (html.duct-live). */
+
+.menu-btn { display: none; }
+
+/* =====================================================================
+   1024 - 1439: fluid, same layout as the frame
+   ===================================================================== */
+@media (max-width: 1439px) {
+  :root {
+    --gl: clamp(32px, 9.72vw, 140px);   /* left gutter: 140 at 1440 */
+    --gr: clamp(32px, 9.72vw, 140px);   /* right gutter */
+  }
+  .wrap { width: 100%; }
+  .h2 { font-size: clamp(30px, 3.34vw, 48px); line-height: 1.15; }
+
+  /* header: logo | nav | phone, laid out with flex instead of Figma's x positions (v1) */
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 0 clamp(16px, 5.14vw, 74px) 0 clamp(16px, 4.93vw, 71px); }
+  .logo, .nav, .phone { position: relative; left: auto; top: auto; }
+  .logo { flex: none; align-self: flex-start; }
+  .nav { gap: clamp(18px, 2.15vw, 31px); }
+  .nav a { width: auto !important; }
+  .js .site-header.is-scrolled .nav, .js .site-header.is-scrolled .phone { translate: 0 -16px; }
+
+  /* hero */
+  .hero .wrap { height: auto; padding: clamp(150px, 13.4vw, 193px) var(--gr) clamp(88px, 10vw, 144px) var(--gl); }
+  .hero-script { margin: 0 auto; width: max-content; font-size: clamp(88px, 12.64vw, 182px); line-height: 1.022; }
+  .js [data-write] { margin: -30px auto -90px; }
+  .hero-title { margin: 0; width: auto; font-size: clamp(30px, 4.3vw, 62px); line-height: 1.02; }
+  .hero-intro { margin: 30px auto 0; width: auto; max-width: 1007px; }
+
+  /* legacy */
+  .legacy .wrap { height: auto; padding: clamp(64px, 6vw, 86px) var(--gr) clamp(64px, 6vw, 86px) var(--gl); gap: clamp(32px, 6.7vw, 96px); }
+  .legacy-copy { margin-left: 0; width: auto; flex: 1 1 620px; }
+  .legacy-photo { margin: 0; flex: 0 1 444px; width: auto; height: auto; aspect-ratio: 444 / 500; }
+
+  /* decades */
+  .decades .wrap { height: auto; padding: clamp(72px, 8.3vw, 120px) var(--gr) clamp(80px, 8.9vw, 128px) var(--gl); gap: clamp(64px, 8.3vw, 120px); }
+  .heading-row { gap: clamp(32px, 4.4vw, 64px); }
+  .chapters { gap: clamp(72px, 8.3vw, 120px); }
+  .chapter { gap: clamp(48px, 8.9vw, 128px); }
+  .chapter-media, .chapter-text { width: auto; flex: 1 1 0; min-width: 0; }
+  .chapter-media .main { width: 100%; height: auto; aspect-ratio: 516 / 355; }
+  .era-year { font-size: clamp(32px, 3.54vw, 51px); line-height: 1.1; white-space: normal; }
+  .chapter-body { width: auto; max-width: 470px; }
+
+  /* people & projects */
+  .people .wrap { height: auto; padding: clamp(72px, 7.2vw, 104px) var(--gr) 0 var(--gl); }
+  .people-head { margin-left: 0; align-items: flex-end; }
+  .people-head > div { width: auto; flex: 0 1 548px; }
+  .people-head .lead { width: auto; flex: 1 1 0; max-width: 548px; margin: 0 0 0 auto; padding-left: clamp(32px, 4.4vw, 64px); }
+  .crew { width: auto; height: auto; aspect-ratio: 1160 / 376; margin: 54px 0 0; }
+
+  /* quote + video cards: two equal columns that grow with their text */
+  .cards { margin: 20px 0 0; gap: clamp(12px, 1.2vw, 17px); }
+  .quote, .video { flex: 1 1 0; min-width: 0; width: auto; height: auto; min-height: clamp(340px, 27.3vw, 393px); }
+  .quote { padding: clamp(28px, 3vw, 43px) clamp(28px, 3vw, 43px) clamp(32px, 3vw, 40px); }
+  .quote blockquote { width: auto; max-width: 487px; }
+  .quote blockquote p { font-size: clamp(20px, 1.95vw, 28px); line-height: 1.4; }
+  .video { display: flex; align-items: center; }
+  .video-copy { position: relative; left: auto; top: auto; width: auto; max-width: 460px; padding: clamp(28px, 3.1vw, 45px); }
+  .video-copy h3 { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.2; }
+
+  /* recognition + looking back */
+  .looking-back .wrap { height: auto; padding: clamp(48px, 4.4vw, 64px) var(--gr) clamp(64px, 5.1vw, 74px) var(--gl); }
+  .recognition { width: auto; height: auto; margin: 0; padding: clamp(40px, 3.4vw, 49px) 0 clamp(40px, 3.6vw, 52px);
+    gap: clamp(32px, 4.4vw, 64px); justify-content: space-between; }
+  .recognition-copy { flex: 0 1 562px; width: auto; padding-left: 0; }
+  .recognition-copy .h2, .recognition-copy p { width: auto; margin-left: 0; }
+  .seals { flex: none; margin: 0 clamp(0px, 6.3vw, 91px) 0 0; }
+  .stories-dashes { margin: clamp(56px, 4.7vw, 68px) 0 0; }
+  .looking-back > .wrap > .h2 { margin: 12px 0 0; white-space: normal; }
+  .stories { margin: 38px 0 0; }
+  .story { flex: 1 1 0; width: auto; height: auto; min-height: 254px; padding: clamp(32px, 3vw, 44px) clamp(22px, 2vw, 29px) 36px; }
+  .story h3, .story p { width: auto; }
+  .story h3, .story--b h3 { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; }
+  .story p, .story--b p { margin-top: 14px; }
+  .story .read, .story--b .read { margin-top: auto; padding-top: 16px; }
+
+  /* next 100 years */
+  .next .wrap { height: auto; }
+  .next-copy { width: auto; padding: 78px var(--gr) 93px var(--gl); }   /* Figma's 4px text nudge (x 144) is a 1440-only detail */
+  .next-copy h2 { font-size: clamp(30px, 3vw, 43px); line-height: 1.08; }
+  .next-copy > p:last-of-type { max-width: 1160px; }
+  .next-ctas { margin-left: 0; flex-wrap: wrap; }
+
+  /* footer: the absolute Figma positions become a grid of columns (v1) */
+  .site-footer .wrap { height: auto; display: grid; grid-template-columns: 196px repeat(4, minmax(0, 1fr)); column-gap: clamp(24px, 3.4vw, 56px);
+    row-gap: 40px; padding: 53px var(--gr) 40px var(--gl); }
+  .footer-lines { height: 100%; }
+  .site-footer .abs { position: static !important; }
+  .f-col { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .f-col .f-head { margin: 12px 0 10px; }
+  .f-link { white-space: normal !important; }
+  .f-logo { width: 196px; height: auto; }
+  .f-social { display: flex; gap: 9px; }
+  .social { position: static; }
+  .f-bottom { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; row-gap: 14px; margin-top: 40px; }
+  .f-bottom .f-small:first-child { grid-row: 1 / 3; }
+  .f-bottom > :not(:first-child) { justify-self: end; }
+
+  /* duct timeline: the fixed Figma SVG only fits 1440. Below it, duct.js redraws it from the layout */
+  html:not(.duct-live) .chapters > .duct { display: none; }
+}
+
+/* the nav gets tight on small laptops */
+@media (max-width: 1279px) {
+  .nav a { font-size: 16px; gap: 8px; }
+  .phone { font-size: 15px; padding: 6px 16px; }
+  /* footer: logo column + two columns of links */
+  .site-footer .wrap { grid-template-columns: 196px repeat(2, minmax(0, 1fr)); }
+  .f-brand { grid-row: span 2; }
+}
+
+/* =====================================================================
+   768 - 1023: tablet. Sections stack, the menu becomes a panel.
+   The left gutter is wider so the timeline has its own lane (like v1).
+   ===================================================================== */
+@media (max-width: 1023px) {
+  :root { --gl: 64px; --gr: 32px; }
+
+  /* header + menu panel (v1) */
+  .site-header .wrap { height: 80px; gap: 12px; }
+  .logo, .logo img { width: 120px; height: 80px; }
+  .js .site-header::before { scale: 1 .7; }
+  .js .site-header.is-scrolled .logo { scale: .7; }
+  .phone { margin-left: auto; }
+  .js .site-header.is-scrolled .phone, .js .site-header.is-scrolled .menu-btn { translate: 0 -12px; }
+  .menu-btn { position: relative; display: grid; place-content: center; gap: 5px; width: 40px; height: 40px; flex: none;
+    border-radius: 999px; background: rgba(255, 255, 255, .22); pointer-events: auto; transition: translate .3s ease-in-out; }
+  .menu-btn span { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--white);
+    transition: translate .2s cubic-bezier(.23, 1, .32, 1), rotate .2s cubic-bezier(.23, 1, .32, 1), opacity .2s; }
+  .site-header.is-open .menu-btn span:nth-child(1) { translate: 0 7px; rotate: 45deg; }
+  .site-header.is-open .menu-btn span:nth-child(2) { opacity: 0; }
+  .site-header.is-open .menu-btn span:nth-child(3) { translate: 0 -7px; rotate: -45deg; }
+  .nav { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px var(--gr) 24px var(--gl); background: var(--heritage-blue); box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .35);
+    visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0);
+    transition: opacity .2s cubic-bezier(.23, 1, .32, 1), clip-path .25s cubic-bezier(.23, 1, .32, 1), visibility 0s .25s; }
+  .site-header.is-open .nav { visibility: visible; opacity: 1; clip-path: inset(0); transition-delay: 0s; }
+  .nav a { justify-content: space-between; padding: 14px 0; font-size: 18px; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+  .js .nav a::before { display: none; }
+  .js .site-header.is-scrolled .nav { translate: 0 -24px; }
+  .site-header.is-open { pointer-events: auto; }
+  .site-header.is-open::after { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--heritage-blue); }
+
+  /* hero */
+  .hero .wrap { padding-top: 136px; padding-left: var(--gr); }
+
+  /* legacy */
+  .legacy .wrap { flex-direction: column; gap: 48px; }
+  .legacy-copy { flex: none; max-width: 640px; }
+  .legacy-photo { flex: none; width: min(100%, 420px); }
+
+  /* decades: text first, then the photo */
+  .heading-row { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .heading-row > * { flex: none; }
+  .chapter { flex-direction: column; gap: 28px; }
+  .chapter-text { order: -1; flex: none; width: 100%; gap: 18px !important; }
+  .chapter-media { flex: none; width: 100%; max-width: 640px; }
+
+  /* people */
+  .people-head { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .people-head > div { flex: none; }
+  .people-head .lead { flex: none; margin: 0; padding-left: 0; max-width: 640px; }
+  .crew { aspect-ratio: 16 / 9; }
+
+  /* recognition: copy, then the two seals under it */
+  .recognition { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .recognition-copy { flex: none; max-width: 562px; }
+  .seals { margin: 0; }
+
+  /* stories stack */
+  .stories { flex-direction: column; gap: 16px; }
+  .story { flex: none; min-height: 0; }
+  .story .read, .story--b .read { margin-top: 0; }
+
+  /* next */
+  .next-copy { padding-left: var(--gr); }
+
+  /* footer: logo on its own row, then two columns (v1) */
+  .site-footer .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f-brand { grid-column: 1 / -1; grid-row: auto; }
+}
+
+/* =====================================================================
+   ≤767: mobile, one column
+   ===================================================================== */
+@media (max-width: 767px) {
+  :root { --gl: 40px; --gr: 16px; }
+  .h2 { font-size: 30px; line-height: 35px; }
+  .lead { font-size: 17px; line-height: 29px; }
+
+  /* header: logo, phone icon, menu (v1) */
+  .site-header .wrap { height: 64px; padding: 0 16px; }
+  .logo, .logo img { width: 96px; height: 64px; }
+  .js .site-header::before { scale: 1 .75; }
+  .js .site-header.is-scrolled .logo { scale: .75; }
+  .phone { width: 40px; height: 40px; padding: 0; justify-content: center; }
+  .phone__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .js .site-header.is-scrolled .phone, .js .site-header.is-scrolled .menu-btn { translate: 0 -8px; }
+  .js .site-header.is-scrolled .nav { translate: 0 -16px; }
+  .nav { padding-left: 16px; padding-right: 16px; }
+
+  /* hero */
+  .hero .wrap { padding: 104px 16px 72px; }
+  .hero-script { font-size: clamp(76px, 24vw, 104px); }
+  .hero-title { font-size: clamp(26px, 7.8vw, 34px); }
+  .hero-intro { font-size: 17px; line-height: 29px; }
+
+  /* legacy */
+  .legacy-copy p { font-size: 17px; line-height: 29px; }
+  .legacy-photo { border-radius: 20px; }
+
+  /* decades */
+  .decades { border-radius: 20px; }
+  .era-year { font-size: 30px; line-height: 34px; }
+  .chapter-body h3 { font-size: 22px; line-height: 28px; }
+  .chapter-body p { font-size: 16px; line-height: 28px; }
+
+  /* people */
+  .crew { aspect-ratio: 4 / 3; border-radius: 20px; }
+  /* quote + video cards stack (quote first) */
+  .cards { flex-direction: column; gap: 16px; }
+  .quote, .video { flex: none; min-height: 0; border-radius: 20px; }
+  .quote { padding: 28px 20px 32px; }
+  .quote-mark { font-size: 96px; line-height: 56px; height: 56px; }
+  .quote blockquote { margin: -24px 0 0; }
+  .quote blockquote p { font-size: 22px; line-height: 31px; }
+  .quote figcaption { margin-left: 0; }
+  /* video card: copy at the bottom over a darker shade */
+  .video { min-height: 440px; align-items: flex-end; }
+  .video .shade { background: linear-gradient(0deg, rgba(17, 41, 71, .9) 0%, rgba(17, 41, 71, .2) 75%); }
+  .video-copy { padding: 0 20px 28px; }
+  .video-copy h3 { font-size: 26px; line-height: 31px; }
+
+  /* recognition + stories */
+  .seals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 356px; }
+  .seal { width: 100%; height: auto; aspect-ratio: 1; padding: 0 12px; }
+  .seal b, .seal > span { width: auto; max-width: 130px; }
+  .seal b { font-size: 15px; line-height: 19px; }
+  .story { padding: 28px 20px 28px; border-radius: 20px; }
+
+  /* next */
+  .next-copy { padding: 64px 16px 72px; }
+  .next-sub { font-size: 19px; line-height: 30px; }
+  .next-sub + p { font-size: 17px; line-height: 29px; }
+  .next-ctas { flex-direction: column; align-items: stretch; width: 100%; }
+  .next-ctas .btn { justify-content: center; white-space: normal; text-align: center; }
+
+  /* footer: one column (v1) */
+  .site-footer .wrap { grid-template-columns: 1fr; padding: 48px 16px 32px 40px; row-gap: 28px; }
+  .f-col .f-head { margin-top: 0; }
+  .f-bottom { grid-template-columns: 1fr; margin-top: 16px; }
+  .f-bottom .f-small:first-child { grid-row: auto; }
+  .f-bottom > :not(:first-child) { justify-self: start; }
+  .f-small, .f-link { white-space: normal !important; }
+}

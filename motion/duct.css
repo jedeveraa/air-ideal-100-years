@@ -1,0 +1,9 @@
+/* Scroll-drawn duct timeline, same behavior as v1 / 100-years-v2 ("The Duct Line").
+   Only active when motion/duct.js adds html.duct-anim. Without it (no JS, reduced motion,
+   or the pixel-diff run) the line shows its finished state from the Figma frame.
+   v3 junctions are 14px dots (Figma): white until the line reaches them, then red. */
+html.duct-anim .duct .route { display: inline; stroke-opacity: .18; stroke-dasharray: 1 9; stroke-linecap: round; }
+html.duct-anim .duct .node { fill: var(--white); transition: fill .3s ease; }
+html.duct-anim .duct .node.is-on { fill: var(--signal-red); }
+html.duct-anim .duct .branch { opacity: 0; transition: opacity .3s ease; }
+html.duct-anim .duct .branch.is-on { opacity: 1; }
