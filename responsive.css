@@ -1,4 +1,4 @@
-/* Air Ideal 100 Years v3: responsive layer (v2 rules, with the v3 quote + video cards and recognition row). Loaded last.
+/* Air Ideal 100 Years v4: responsive layer (v3 rules, with the v4 "People behind our legacy" section). Loaded last.
    1440 and up is the verified Figma layout and nothing here touches it (every rule sits in a max-width query,
    except the menu button, which only exists below 1024).
    Breakpoints (same as v1, DESIGN.md): 1024-1439 fluid, same layout · 768-1023 tablet, sections stack, menu panel · ≤767 mobile, one column.
@@ -48,38 +48,35 @@
   .era-year { font-size: clamp(32px, 3.54vw, 51px); line-height: 1.1; white-space: normal; }
   .chapter-body { width: auto; max-width: 470px; }
 
-  /* people & projects */
-  .people .wrap { height: auto; padding: clamp(72px, 7.2vw, 104px) var(--gr) 0 var(--gl); }
-  .people-head { margin-left: 0; align-items: flex-end; }
-  .people-head > div { width: auto; flex: 0 1 548px; }
-  .people-head .lead { width: auto; flex: 1 1 0; max-width: 548px; margin: 0 0 0 auto; padding-left: clamp(32px, 4.4vw, 64px); }
-  .crew { width: auto; height: auto; aspect-ratio: 1160 / 376; margin: 54px 0 0; }
+  /* people behind our legacy */
+  .people .wrap { height: auto; padding: clamp(72px, 9.2vw, 132px) var(--gr) clamp(64px, 6.7vw, 97px) var(--gl); }
+  .people-head { margin-left: 0; justify-content: space-between; gap: clamp(32px, 5.8vw, 83px); }
+  .people-head .h2 { width: auto; flex: 0 1 529px; }
+  .people-head .lead { width: auto; flex: 0 1 548px; margin-left: 0; }
+  .people-grid { margin: clamp(32px, 3.3vw, 48px) 0 0; gap: clamp(16px, 1.8vw, 26px); }
+  .people-main { flex: 1 1 0; min-width: 0; width: auto; }
+  .crew { width: 100%; height: auto; aspect-ratio: 767 / 247; }
+  .quote::before { height: calc(100% - 59px); }   /* = 149 at 1440: the bar stops where the name starts */
+  .quote blockquote p { width: auto; max-width: 696px; font-size: clamp(20px, 1.875vw, 27px); line-height: 1.4; }
+  .awards { flex: 0 0 clamp(290px, 25.5vw, 367px); width: auto; height: auto; padding: 31px clamp(20px, 2.1vw, 30px) 32px; }
+  .awards h3, .awards ul { width: auto; }
+  .award:first-child b, .award:last-child b, .award > span { width: auto; }
+  .award b { font-size: clamp(18px, 1.46vw, 21px); line-height: 1.25; }
 
-  /* quote + video cards: two equal columns that grow with their text */
-  .cards { margin: 20px 0 0; gap: clamp(12px, 1.2vw, 17px); }
-  .quote, .video { flex: 1 1 0; min-width: 0; width: auto; height: auto; min-height: clamp(340px, 27.3vw, 393px); }
-  .quote { padding: clamp(28px, 3vw, 43px) clamp(28px, 3vw, 43px) clamp(32px, 3vw, 40px); }
-  .quote blockquote { width: auto; max-width: 487px; }
-  .quote blockquote p { font-size: clamp(20px, 1.95vw, 28px); line-height: 1.4; }
-  .video { display: flex; align-items: center; }
-  .video-copy { position: relative; left: auto; top: auto; width: auto; max-width: 460px; padding: clamp(28px, 3.1vw, 45px); }
-  .video-copy h3 { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.2; }
+  /* video card: thumbnail | copy */
+  .video { width: auto; height: auto; margin: 34px 0 0; align-items: center; gap: clamp(20px, 2.9vw, 42px); }
+  .video-thumb { width: clamp(220px, 24.7vw, 356px); height: auto; aspect-ratio: 356 / 155; }
+  .play { left: 50%; top: 50%; translate: -50% -50%; }
+  .video-copy { flex: 1 1 0; min-width: 0; width: auto; padding-top: 0; }
+  .video-copy h3 { white-space: normal; font-size: clamp(22px, 1.95vw, 28px); line-height: 1.2; }
+  .video-copy p { width: auto; margin-left: 0; }
 
-  /* recognition + looking back */
-  .looking-back .wrap { height: auto; padding: clamp(48px, 4.4vw, 64px) var(--gr) clamp(64px, 5.1vw, 74px) var(--gl); }
-  .recognition { width: auto; height: auto; margin: 0; padding: clamp(40px, 3.4vw, 49px) 0 clamp(40px, 3.6vw, 52px);
-    gap: clamp(32px, 4.4vw, 64px); justify-content: space-between; }
-  .recognition-copy { flex: 0 1 562px; width: auto; padding-left: 0; }
-  .recognition-copy .h2, .recognition-copy p { width: auto; margin-left: 0; }
-  .seals { flex: none; margin: 0 clamp(0px, 6.3vw, 91px) 0 0; }
-  .stories-dashes { margin: clamp(56px, 4.7vw, 68px) 0 0; }
-  .looking-back > .wrap > .h2 { margin: 12px 0 0; white-space: normal; }
-  .stories { margin: 38px 0 0; }
-  .story { flex: 1 1 0; width: auto; height: auto; min-height: 254px; padding: clamp(32px, 3vw, 44px) clamp(22px, 2vw, 29px) 36px; }
-  .story h3, .story p { width: auto; }
-  .story h3, .story--b h3 { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; }
-  .story p, .story--b p { margin-top: 14px; }
-  .story .read, .story--b .read { margin-top: auto; padding-top: 16px; }
+  /* articles card */
+  .stories { width: auto; height: auto; margin: clamp(80px, 8.5vw, 123px) 0 0; }
+  .stories::before { left: 0; width: 100%; top: calc(-1 * clamp(40px, 4.2vw, 60px)); }
+  .stories::after { left: 50%; }
+  .story--a, .story--b { flex: 1 1 0; min-width: 0; width: auto; padding: 30px clamp(20px, 2.8vw, 40px); }
+  .story--a h3, .story--b h3 { width: auto; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.3; }
 
   /* next 100 years */
   .next .wrap { height: auto; }
@@ -163,21 +160,14 @@
   .chapter-text { order: -1; flex: none; width: 100%; gap: 18px !important; }
   .chapter-media { flex: none; width: 100%; max-width: 640px; }
 
-  /* people */
+  /* people: heading over the lead; photo | awards card, then the quote across */
   .people-head { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .people-head > div { flex: none; }
-  .people-head .lead { flex: none; margin: 0; padding-left: 0; max-width: 640px; }
-  .crew { aspect-ratio: 16 / 9; }
-
-  /* recognition: copy, then the two seals under it */
-  .recognition { flex-direction: column; align-items: flex-start; gap: 32px; }
-  .recognition-copy { flex: none; max-width: 562px; }
-  .seals { margin: 0; }
-
-  /* stories stack */
-  .stories { flex-direction: column; gap: 16px; }
-  .story { flex: none; min-height: 0; }
-  .story .read, .story--b .read { margin-top: 0; }
+  .people-head .h2, .people-head .lead { flex: none; max-width: 640px; }
+  .people-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); grid-template-areas: "photo awards" "quote quote"; }
+  .people-main { display: contents; }
+  .crew { grid-area: photo; height: 100%; min-height: 280px; aspect-ratio: auto; }
+  .awards { grid-area: awards; }
+  .quote { grid-area: quote; margin-top: 16px; }
 
   /* next */
   .next-copy { padding-left: var(--gr); }
@@ -222,28 +212,23 @@
   .chapter-body h3 { font-size: 22px; line-height: 28px; }
   .chapter-body p { font-size: 16px; line-height: 28px; }
 
-  /* people */
-  .crew { aspect-ratio: 4 / 3; border-radius: 20px; }
-  /* quote + video cards stack (quote first) */
-  .cards { flex-direction: column; gap: 16px; }
-  .quote, .video { flex: none; min-height: 0; border-radius: 20px; }
-  .quote { padding: 28px 20px 32px; }
-  .quote-mark { font-size: 96px; line-height: 56px; height: 56px; }
-  .quote blockquote { margin: -24px 0 0; }
+  /* people: one column (photo, quote, awards) */
+  .people-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "quote" "awards"; }
+  .crew { height: auto; min-height: 0; aspect-ratio: 4 / 3; border-radius: 20px; }
+  .quote { padding-left: 28px; margin-top: 8px; }
   .quote blockquote p { font-size: 22px; line-height: 31px; }
-  .quote figcaption { margin-left: 0; }
-  /* video card: copy at the bottom over a darker shade */
-  .video { min-height: 440px; align-items: flex-end; }
-  .video .shade { background: linear-gradient(0deg, rgba(17, 41, 71, .9) 0%, rgba(17, 41, 71, .2) 75%); }
-  .video-copy { padding: 0 20px 28px; }
-  .video-copy h3 { font-size: 26px; line-height: 31px; }
-
-  /* recognition + stories */
-  .seals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 356px; }
-  .seal { width: 100%; height: auto; aspect-ratio: 1; padding: 0 12px; }
-  .seal b, .seal > span { width: auto; max-width: 130px; }
-  .seal b { font-size: 15px; line-height: 19px; }
-  .story { padding: 28px 20px 28px; border-radius: 20px; }
+  .awards { border-radius: 20px; padding: 28px 20px 24px; }
+  /* video card: thumbnail on top */
+  .video { flex-direction: column; align-items: stretch; gap: 20px; padding: 16px 16px 24px; border-radius: 20px; }
+  .video-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; }
+  .video-copy { padding: 0 8px; }
+  .video-copy h3 { font-size: 22px; line-height: 27px; }
+  /* articles card: the two titles stack, split by a hairline */
+  .stories { flex-direction: column; border-radius: 20px; }
+  .stories::after { display: none; }
+  .story--a, .story--b { padding: 24px 20px; }
+  .story--b { border-top: 1px solid rgba(0, 0, 0, .17); }
+  .story--a h3, .story--b h3 { font-size: 19px; line-height: 25px; }
 
   /* next */
   .next-copy { padding: 64px 16px 72px; }

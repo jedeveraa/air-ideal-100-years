@@ -136,7 +136,7 @@
   .js .story:hover .read svg { translate: 3px 0; }
 }
 
-/* ---------- Video band: photo eases in a touch, play button grows (v2) ---------- */
+/* ---------- Video card: thumbnail eases in a touch, play button grows ---------- */
 .js .video { cursor: pointer; }
 .js .video-bg { transition: scale .6s var(--ease-ui); }
 .js .play { transition: background-color var(--ease-hover), scale .3s var(--ease-ui); }
@@ -155,36 +155,6 @@
   .js .social[aria-label="Facebook"]:hover svg path:first-child { fill: var(--deep-navy); }
 }
 
-/* ---------- Recognition seals: stamp-in, a blue light circling the ring, lift on hover ----------
-   Arrival: each seal drops in at 1.15x, tilted 6deg, and presses flat like a rubber stamp (tiny .97 settle).
-   The core stagger (--rd) is kept and the second seal waits another 150ms.
-   Loop (after 21st.dev "Animated Border" by kevingirelli): a long arc of brighter blue turns around the 2px ring itself,
-   one lap every 6s, the two seals half a turn apart. Same gradient stops as the reference (transparent to 62%, peak at
-   82%, gone by 96%), no glow: the light stays inside the ring. Blue only.
-   Hover: seal lifts to 1.04, the ring stays blue (button timing from airideal.com). */
-.js .seal { position: relative; transition: scale .12s cubic-bezier(.45, .05, .55, .95); }
-.js [data-reveal="stamp"] { translate: 0 0; scale: 1.15; rotate: -6deg; }
-.js [data-reveal="stamp"].is-in { scale: 1; rotate: 0deg;
-  animation: seal-stamp .55s cubic-bezier(.5, 0, .75, 0) calc(var(--rd, 0ms) + var(--stamp-d, 0ms)) both; }
-.js .seal:nth-child(2) { --stamp-d: 150ms; --orbit-d: -3s; }
-@keyframes seal-stamp {
-  0%   { opacity: 0; scale: 1.15; rotate: -6deg; animation-timing-function: cubic-bezier(.55, 0, .9, .4); }
-  65%  { opacity: 1; scale: .97; rotate: 0deg; animation-timing-function: cubic-bezier(.2, .6, .35, 1); }
-  100% { opacity: 1; scale: 1; rotate: 0deg; }
-}
-/* The light: a conic arc over the whole seal, masked to the 2px ring (the border box edge), then turned. */
-.js .seal::before { content: ""; position: absolute; inset: -2px; border-radius: 50%; pointer-events: none;
-  background: conic-gradient(from 0deg, transparent 0 62%, #b3d1ff 82%, transparent 96%);   /* light blue arc */
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
-  opacity: 0; transition: opacity .6s ease; }
-.js .seal.is-in::before { opacity: 1; transition-delay: calc(var(--rd, 0ms) + var(--stamp-d, 0ms) + .5s);
-  animation: seal-orbit 6s linear var(--orbit-d, 0s) infinite; }
-@keyframes seal-orbit { to { rotate: 1turn; } }
-@media (hover: hover) and (pointer: fine) {
-  .js .seal:hover { scale: 1.04; }
-}
-
 /* ---------- Reduced motion: everything sharp and in place from the start ----------
    The blur and scale start states above are more specific than the core's reduced-motion rule, so reset them here. */
 @media (prefers-reduced-motion: reduce) {
@@ -192,6 +162,4 @@
   .js .photo[data-reveal] img { scale: 1; }
   .js .dashes[data-reveal] i { scale: 1; opacity: 1; }
   .js [data-write] { -webkit-mask: none; mask: none; }
-  .js [data-reveal="stamp"], .js [data-reveal="stamp"].is-in { scale: 1; rotate: 0deg; animation: none; }
-  .js .seal::before { display: none; }
 }
