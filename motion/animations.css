@@ -50,7 +50,7 @@
   margin: -30px 0 -90px 385px;
   -webkit-mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
   mask: linear-gradient(90deg, #000 40%, transparent 60%) 100% 0 / 250% 100% no-repeat;
-  animation: m-write 1.3s var(--ease-io) calc(var(--load-base) + 100ms) forwards;
+  animation: m-write .9s cubic-bezier(.3, .7, .4, 1) var(--load-base) forwards;   /* review: was 1.3s in-out from 400ms, so the title showed first */
 }
 @keyframes m-write { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
 /* load rise: 800ms instead of the core 1.1s, so the hero buttons land sooner (review fix) */
@@ -66,25 +66,25 @@
 /* ---------- Headings: blur-in (no movement) ---------- */
 .js [data-reveal="blur"][data-heading] {
   translate: 0 0;
-  filter: blur(12px);
-  transition: opacity 1.2s var(--ease-out) var(--rd, 0ms), filter 1.4s var(--ease-out) var(--rd, 0ms);
+  filter: blur(6px);   /* review: was 12px over 1.4s */
+  transition: opacity .7s var(--ease-out) var(--rd, 0ms), filter .8s var(--ease-out) var(--rd, 0ms);
 }
 .js [data-reveal="blur"][data-heading].is-in { filter: blur(0); }   /* end state: must beat the start rule above */
 
 /* ---------- Photos: blur reveal, the photo sharpens and fades in while it settles from a slight zoom ---------- */
 .js [data-reveal="blur"][data-photo] {
   translate: 0 0;
-  filter: blur(10px);
-  transition: opacity 1.1s var(--ease-out) var(--rd, 0ms), filter 1.4s var(--ease-out) var(--rd, 0ms);
+  filter: blur(6px);   /* review: was 10px over 1.4s */
+  transition: opacity .7s var(--ease-out) var(--rd, 0ms), filter .8s var(--ease-out) var(--rd, 0ms);
 }
 .js [data-reveal="blur"][data-photo].is-in { filter: blur(0); }
-.js .photo img { transition: scale 1.4s var(--ease-out); }
-.js .photo[data-reveal="blur"]:not(.is-in) img { scale: 1.12; }
+.js .photo img { transition: scale .9s var(--ease-out); }
+.js .photo[data-reveal="blur"]:not(.is-in) img { scale: 1.06; }
 
 /* Decades: archival photos lift to full color on hover (tint and grayscale fade out), slight zoom */
 .js .chapter-media .photo { cursor: default; }
 .js .chapter-media .photo img { transition: scale .4s var(--ease-ui), filter .3s var(--ease-ui); }
-.js .chapter-media .photo[data-reveal] img { transition: scale 1.4s var(--ease-out); }   /* slow settle only while revealing */
+.js .chapter-media .photo[data-reveal] img { transition: scale .9s var(--ease-out); }   /* slow settle only while revealing */
 .js .chapter-media .photo .tint { transition: opacity .3s var(--ease-ui); }
 @media (hover: hover) and (pointer: fine) {
   .js .chapter-media .photo:hover img { filter: none; scale: 1.05; }
@@ -127,22 +127,38 @@
 }
 .js .btn:active { scale: .97; }
 
-/* ---------- Story cards: whole card clicks through (data-card-link), the link darkens ---------- */
-.js .story { cursor: pointer; }
+/* ---------- Cards and links: story cards and the video card click through (data-card-link), the link darkens
+   and its arrow nudges. Same on every .read link, inside a card or not (review fix) ---------- */
 .js .read { transition: color var(--ease-hover); }
 .js .read svg { transition: translate .25s var(--ease-ui); }
 @media (hover: hover) and (pointer: fine) {
-  .js .story:hover .read, .js .read:hover { color: var(--signal-red-deep); }
-  .js .story:hover .read svg { translate: 3px 0; }
+  .js [data-card-link]:hover .read, .js .read:hover { color: var(--signal-red-deep); }
+  .js [data-card-link]:hover .read svg, .js .read:hover svg { translate: 3px 0; }
 }
 
-/* ---------- Video card: thumbnail eases in a touch, play button grows ---------- */
-.js .video { cursor: pointer; }
+/* ---------- Quote: the text (blur) and the name reveal once; the red bar draws down as the text arrives ----------
+   (review fix: the figure no longer fades as well, so the text is not faded twice) */
+.js .quote::before { transform-origin: 50% 0; scale: 1 0; transition: scale .8s var(--ease-out) 60ms; }
+.js .quote:has(> blockquote.is-in)::before { scale: 1 1; }
+
+/* ---------- Video card: the card fades in once, then thumbnail, title, text and link follow 60ms apart
+   (review fix: these had their own reveals inside the card's reveal). The whole card clicks through (data-card-link). */
+.js .video .video-thumb, .js .video .video-copy > * {
+  opacity: 0; translate: 0 12px;
+  transition: opacity .6s var(--ease-out) var(--cd, 0ms), translate .6s var(--ease-out) var(--cd, 0ms), color var(--ease-hover);
+}
+.js .video .video-copy > h3 { --cd: 60ms; }
+.js .video .video-copy > p { --cd: 120ms; }
+.js .video .video-copy > .read { --cd: 180ms; }
+.js .video.is-in .video-thumb, .js .video.is-in .video-copy > * { opacity: 1; translate: 0 0; }
+.js .video:not(.is-in) .video-bg { scale: 1.06; }
 .js .video-bg { transition: scale .6s var(--ease-ui); }
 .js .play { transition: background-color var(--ease-hover), scale .3s var(--ease-ui); }
 @media (hover: hover) and (pointer: fine) {
   .js .video:hover .video-bg { scale: 1.03; }
   .js .video:hover .play { background-color: var(--signal-red-deep); scale: 1.06; }
+}
+.js .video .play:active { scale: .95; transition-duration: .25s, .1s; }   /* press feedback, beats the hover scale */
 }
 
 /* ---------- Footer: links turn red, social tiles fill blue ---------- */
@@ -162,4 +178,6 @@
   .js .photo[data-reveal] img { scale: 1; }
   .js .dashes[data-reveal] i { scale: 1; opacity: 1; }
   .js [data-write] { -webkit-mask: none; mask: none; }
+  .js .video .video-thumb, .js .video .video-copy > * { translate: 0 0; }
+  .js .quote::before { scale: 1 1; }
 }

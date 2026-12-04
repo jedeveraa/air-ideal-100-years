@@ -256,36 +256,39 @@
   if (reduce || !fine) return;
 
   /* ---------- [data-cursor="View"] label disc ---------- */
-  let cur = $('.cursor');
-  if (!cur) { cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span></span>'; document.body.appendChild(cur); }
-  const curLabel = cur.firstElementChild;
-  let cx = -200, cy = -200, tx = cx, ty = cy;
-  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-  const follow = () => {
-    // hidden: sit under the pointer so the disc grows in place instead of sliding in
-    if (cur.classList.contains('is-on')) { cx += (tx - cx) * .18; cy += (ty - cy) * .18; } else { cx = tx; cy = ty; }
-    // position with `translate`, NOT `transform`: `scale` is applied before `transform`,
-    // so with transform the disc would grow out of the viewport's top-left corner
-    cur.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+  // Air Ideal review fix: only when the page has [data-cursor] targets, so the follow loop never runs idle every frame
+  if ($('[data-cursor]')) {
+    let cur = $('.cursor');
+    if (!cur) { cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); cur.innerHTML = '<span></span>'; document.body.appendChild(cur); }
+    const curLabel = cur.firstElementChild;
+    let cx = -200, cy = -200, tx = cx, ty = cy;
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    const follow = () => {
+      // hidden: sit under the pointer so the disc grows in place instead of sliding in
+      if (cur.classList.contains('is-on')) { cx += (tx - cx) * .18; cy += (ty - cy) * .18; } else { cx = tx; cy = ty; }
+      // position with `translate`, NOT `transform`: `scale` is applied before `transform`,
+      // so with transform the disc would grow out of the viewport's top-left corner
+      cur.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
+      requestAnimationFrame(follow);
+    };
     requestAnimationFrame(follow);
-  };
-  requestAnimationFrame(follow);
-  $$('[data-cursor]').forEach(t => {
-    t.addEventListener('mouseenter', e => {
-      tx = cx = e.clientX; ty = cy = e.clientY;
-      cur.style.translate = `${cx}px ${cy}px`;
-      curLabel.textContent = t.dataset.cursor;
-      cur.classList.add('is-on');
+    $$('[data-cursor]').forEach(t => {
+      t.addEventListener('mouseenter', e => {
+        tx = cx = e.clientX; ty = cy = e.clientY;
+        cur.style.translate = `${cx}px ${cy}px`;
+        curLabel.textContent = t.dataset.cursor;
+        cur.classList.add('is-on');
+      });
+      t.addEventListener('mouseleave', () => cur.classList.remove('is-on', 'is-down'));
+      t.addEventListener('pointerdown', () => cur.classList.add('is-down'));
+      t.addEventListener('pointerup', () => cur.classList.remove('is-down'));
     });
-    t.addEventListener('mouseleave', () => cur.classList.remove('is-on', 'is-down'));
-    t.addEventListener('pointerdown', () => cur.classList.add('is-down'));
-    t.addEventListener('pointerup', () => cur.classList.remove('is-down'));
-  });
-  // over a link inside a cursor block, hide the disc so the real pointer takes over
-  $$('[data-cursor] a').forEach(a => {
-    a.addEventListener('mouseenter', () => cur.classList.remove('is-on'));
-    a.addEventListener('mouseleave', () => cur.classList.add('is-on'));
-  });
+    // over a link inside a cursor block, hide the disc so the real pointer takes over
+    $$('[data-cursor] a').forEach(a => {
+      a.addEventListener('mouseenter', () => cur.classList.remove('is-on'));
+      a.addEventListener('mouseleave', () => cur.classList.add('is-on'));
+    });
+  }
 
   /* ---------- Lenis smooth scroll (mouse/trackpad only). <html data-lenis="off"> disables it ---------- */
   if (root.dataset.lenis !== 'off') {
