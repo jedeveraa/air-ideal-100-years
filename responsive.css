@@ -49,11 +49,11 @@
   .chapter-body { width: auto; max-width: 470px; }
 
   /* people behind our legacy */
-  .people .wrap { height: auto; padding: clamp(72px, 9.2vw, 132px) var(--gr) clamp(64px, 6.7vw, 97px) var(--gl); }
-  .people-head { margin-left: 0; justify-content: space-between; gap: clamp(32px, 5.8vw, 83px); }
+  .people .wrap { height: auto; padding: clamp(72px, 7.9vw, 114px) var(--gr) clamp(64px, 7.9vw, 114px) var(--gl); }
+  .people-head { margin-left: 0; }
   .people-head .h2 { width: auto; flex: 0 1 529px; }
-  .people-head .lead { width: auto; flex: 0 1 548px; margin-left: 0; }
-  .people-grid { margin: clamp(32px, 3.3vw, 48px) 0 0; gap: clamp(16px, 1.8vw, 26px); }
+  .people-head .red { white-space: nowrap; }   /* "Our Legacy" stays on one line, like the frame */
+  .people-grid { margin: clamp(32px, 4.6vw, 66px) 0 0; gap: clamp(16px, 1.8vw, 26px); }
   .people-main { flex: 1 1 0; min-width: 0; width: auto; }
   .crew { width: 100%; height: auto; aspect-ratio: 767 / 247; }
   .quote::before { height: calc(100% - 59px); }   /* = 149 at 1440: the bar stops where the name starts */
@@ -63,10 +63,10 @@
   .award:first-child b, .award:last-child b, .award > span { width: auto; }
   .award b { font-size: clamp(18px, 1.46vw, 21px); line-height: 1.25; }
 
-  /* video card: thumbnail | copy */
-  .video { width: auto; height: auto; margin: 34px 0 0; align-items: center; gap: clamp(20px, 2.9vw, 42px); }
+  /* video row: logo box | copy. No card behind it, so the old card padding goes and the row sits on the gutters */
+  .video { width: auto; height: auto; margin: clamp(40px, 4.2vw, 60px) 0 0; padding: 0; align-items: center; gap: clamp(20px, 2.9vw, 42px); }
   .video-thumb { width: clamp(220px, 24.7vw, 356px); height: auto; aspect-ratio: 356 / 155; }
-  .play { left: 50%; top: 50%; translate: -50% -50%; }
+  .video-logo { left: 50%; top: 50%; translate: -50% -50%; width: 41.5%; height: auto; }
   .video-copy { flex: 1 1 0; min-width: 0; width: auto; padding-top: 0; }
   .video-copy h3 { white-space: normal; font-size: clamp(22px, 1.95vw, 28px); line-height: 1.2; }
   .video-copy p { width: auto; margin-left: 0; }
@@ -102,6 +102,7 @@
 
   /* duct timeline: the fixed Figma SVG only fits 1440. Below it, duct.js redraws it from the layout */
   html:not(.duct-live) .chapters > .duct { display: none; }
+  .chapters > .duct { top: 0; }   /* the 6px Figma lift is a 1440 detail: duct.js places the line from the layout here */
 }
 
 /* the nav gets tight on small laptops */
@@ -162,7 +163,7 @@
 
   /* people: heading over the lead; photo | awards card, then the quote across */
   .people-head { flex-direction: column; align-items: flex-start; gap: 24px; }
-  .people-head .h2, .people-head .lead { flex: none; max-width: 640px; }
+  .people-head .h2 { flex: none; max-width: 640px; }
   .people-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 300px); grid-template-areas: "photo awards" "quote quote"; }
   .people-main { display: contents; }
   .crew { grid-area: photo; height: 100%; min-height: 280px; aspect-ratio: auto; }
@@ -218,10 +219,11 @@
   .quote { padding-left: 28px; margin-top: 8px; }
   .quote blockquote p { font-size: 22px; line-height: 31px; }
   .awards { border-radius: 20px; padding: 28px 20px 24px; }
-  /* video card: thumbnail on top */
-  .video { flex-direction: column; align-items: stretch; gap: 20px; padding: 16px 16px 24px; border-radius: 20px; }
-  .video-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; }
-  .video-copy { padding: 0 8px; }
+  /* video row: logo box on top */
+  .video { flex-direction: column; align-items: stretch; gap: 20px; }
+  .video-thumb { width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; }
+  .video-logo { width: 120px; }
+  .video-copy { padding: 0; }
   .video-copy h3 { font-size: 22px; line-height: 27px; }
   /* articles card: the two titles stack, split by a hairline */
   .stories { flex-direction: column; border-radius: 20px; }
