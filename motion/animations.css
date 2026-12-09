@@ -151,6 +151,11 @@
 .js .video .video-copy > p { --cd: 120ms; }
 .js .video .video-copy > .read { --cd: 180ms; }
 .js .video.is-in .video-thumb, .js .video.is-in .video-copy > * { opacity: 1; translate: 0 0; }
+.js .play { transition: background-color var(--ease-hover), scale .3s var(--ease-ui); }
+@media (hover: hover) and (pointer: fine) {
+  .js .video:hover .play { background-color: var(--signal-red-deep); scale: 1.06; }
+}
+.js .video:active .play { scale: .95; transition-duration: .25s, .1s; }   /* press feedback, beats the hover scale */
 }
 
 /* ---------- Footer: links turn red, social tiles fill blue ---------- */
