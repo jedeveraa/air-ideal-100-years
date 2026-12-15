@@ -130,7 +130,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
    v4: one section replaces v3's People, Recognition and Looking back. No eyebrow.
    2026-12-07 revision: no lead paragraph (everything 18px higher), the video card is a white logo box with no grey
    card behind it, and the article titles are centered. */
-.people .wrap { height: 1393px; padding-top: 114px; }
+.people .wrap { height: 1395px; padding-top: 114px; }   /* 2026-12-16: the Next band starts at 5515 (was 5513) */
 .people-head { display: flex; align-items: flex-start; margin-left: 140px; }
 .people-head .h2 { width: 529px; }
 
@@ -192,26 +192,45 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; line-height: 23px; color: var(--signal-red); white-space: nowrap; }
 .read svg { width: 16px; height: 16px; }
 
-/* ============ Next 100 (5513 to 6004) ============ */
-.next { background: var(--heritage-blue); color: var(--white); margin-bottom: 2px; }   /* Figma leaves 2px of white above the footer */
+/* ============ Next 100 (5515 to 6006) ============
+   2026-12-16 revision: new four-line paragraph (West Palm Beach), text block 5px higher, buttons at 5888 */
+.next { background: var(--heritage-blue); color: var(--white); }   /* 2026-12-16: band 5515 to 6006, no white gap above the footer */
 .next .wrap { height: 491px; }
 /* v3: Figma has the text at x 144 and the buttons at x 140 (kept as in the frame) */
-.next-copy { padding: 78px 0 0 144px; width: 1304px; }
+.next-copy { padding: 71px 0 0 144px; width: 1304px; }
 .next-copy h2 { margin-top: 23px; font: 700 43px/46px var(--slab); text-transform: uppercase; }
 .next-sub { margin-top: 23px; font-size: 23px; line-height: 41px; }
 .next-sub + p { margin-top: 13px; font-size: 18px; line-height: 32px; }
-.next-ctas { display: flex; gap: 12px; align-items: flex-start; margin: 12px 0 0 -4px; padding-top: 14px; }
+.next-ctas { display: flex; gap: 12px; align-items: flex-start; margin: 9px 0 0 -4px; padding-top: 14px; }
 
-/* ============ Footer (6619 to 7193, unchanged from v1) ============ */
-.site-footer { position: relative; z-index: 1; background: var(--footer-bg); }
-.site-footer .wrap { height: 574.12px; }
-.footer-lines { position: absolute; left: 0; top: 0; width: 100%; height: 574.12px; }
-.site-footer .abs { position: absolute; white-space: nowrap; }
-.f-col, .f-social, .f-bottom { display: contents; }   /* column wrappers for the responsive footer; no box at 1440 */
-.f-logo { left: 140px; top: 53.17px; width: 196px; height: 146.78px; }
-.f-head { top: 65.61px; font: 700 18px/24.61px var(--slab); color: var(--signal-red); }
-.f-link { font-weight: 500; font-size: 18px; line-height: 27.68px; }
-.f-small { font-size: 14px; line-height: 21.53px; }
-.f-tiny { font-size: 13px; line-height: 20.5px; }
-.social { position: absolute; top: 110.72px; width: 46px; height: 47.16px; }
-.social svg { width: 46px; height: 47.16px; }
+/* ============ Footer (from 6006) ============
+   2026-12-16: replaced the Figma footer with a copy of the live airideal.com footer (main-footer): same columns,
+   widths, gaps, type and colors as the site. 1160 wide at x 140, 758 tall at 1440. */
+.site-footer { position: relative; z-index: 1; overflow: hidden; padding: 40px 0 45px; background: var(--footer-bg); color: var(--ink); }
+/* the site's wave lines: its own SVG, from 40px down, cover, anchored to the bottom */
+.site-footer::before { content: ""; position: absolute; top: 40px; left: 0; width: 100%; height: 100%;
+  background: url(images/svg/footer-waves.svg) center bottom / cover no-repeat; pointer-events: none; }
+.footer-wrap { position: relative; width: 1160px; margin: 0 auto; }
+.footer-top { display: flex; }
+.f-col { flex: 0 1 auto; }
+.f-brand { width: 196px; margin-right: 55px; }
+.f-services { width: 188px; margin-right: 33px; }
+.f-about { width: 161px; margin-right: 40px; }
+.f-locations { width: 250px; margin-right: 45px; }
+.f-social { width: 168px; }
+.f-logo { width: 196px; height: auto; }
+.f-head { margin: 13px 0 21px; font: 700 18px/24px var(--slab); color: var(--signal-red); }
+.f-links a { display: block; padding: 4px 0; font-weight: 500; font-size: 16px; line-height: 27px; }
+.f-office { margin-bottom: 20px; font-style: normal; font-weight: 500; font-size: 16px; line-height: 27px; }
+.f-office a { display: table; }
+.f-social-list { display: flex; }
+.social { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; margin-right: 10px;
+  border-radius: 50px; background: rgba(42, 41, 41, .05); color: #c1c1c1; }
+.social svg { display: block; fill: currentColor; }
+.f-bottom { display: flex; align-items: center; margin-top: 60px; font-size: 14px; line-height: 21px; }
+.f-copy, .f-legal { width: 50%; }
+.f-legal { text-align: right; }
+.f-pages { line-height: 24px; }   /* the site's list keeps a 24px line around the 14/21 links */
+.f-pages li { display: inline-block; position: relative; margin-left: 15px; }
+.f-pages li + li::before { content: ""; position: absolute; top: 7px; left: -10px; width: 1px; height: 12px; background: #000; }
+.f-power { margin-top: 14px; }

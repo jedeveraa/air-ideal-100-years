@@ -158,14 +158,11 @@
 .js .video:active .play { scale: .95; transition-duration: .25s, .1s; }   /* press feedback, beats the hover scale */
 }
 
-/* ---------- Footer: links turn red, social tiles fill blue ---------- */
-.js .site-footer a { transition: color var(--ease-hover); }
-.js .social svg path { transition: fill var(--ease-hover), opacity var(--ease-hover); }
+/* ---------- Footer: same hovers as airideal.com (links turn red, social circles fill blue with a white icon) ---------- */
+.js .site-footer a { transition: color var(--ease-hover), background-color var(--ease-hover); }
 @media (hover: hover) and (pointer: fine) {
-  .js .site-footer a.f-link:hover, .js .site-footer a.f-small:hover { color: var(--signal-red); }
-  .js .social:hover svg path:first-child { fill: var(--heritage-blue); opacity: 1; }
-  .js .social:hover svg path:last-child { fill: var(--white); }
-  .js .social[aria-label="Facebook"]:hover svg path:first-child { fill: var(--deep-navy); }
+  .js .site-footer a:not(.social):hover { color: var(--signal-red); }
+  .js .site-footer .social:hover { background: var(--heritage-blue); color: var(--white); }
 }
 
 /* ---------- Reduced motion: everything sharp and in place from the start ----------
