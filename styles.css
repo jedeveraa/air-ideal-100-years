@@ -2,7 +2,7 @@
    Built from Figma file 3jUr2g0XHCeKuLwNKnfiPt, frame "100th Years Landing Page v4" (1:2), 1440 x 6580.
    Version 3 lives in ../100-years-figma-v3 (its frame is now 136:156). v4 changes: People, Recognition and Looking back
    become one "People behind our legacy" section (photo + awards card, quote with a red bar, horizontal video card,
-   one articles card). No eyebrow on Decades or People. Next 100 subtitle ends with a period. Everything else as v3.
+   one articles card, one article since 2026-12-21). No eyebrow on Decades or People. Next 100 subtitle ends with a period. Everything else as v3.
    Content sits in a centered 1440 box; section backgrounds run full width.
    Line heights are whole pixels: Figma rounds every % line height (18px x 180% = 32px, not 32.4). */
 
@@ -176,19 +176,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .video-copy p { width: 676px; margin: 9px 0 0 -1px; font-size: 14px; line-height: 22px; }
 .video-copy .read { margin-top: 9px; }
 
-/* Articles card: two left-aligned titles (both 23px since 2026-12-09) split by an 80px line (black 34%) at x 718.
-   Hairline above: Figma 5193, renders on row 5192. Figma's link gaps differ (9 and 5, kept as in the frame) */
+/* Articles card: 2026-12-21 revision, one article instead of two (no divider). Title at x 180, y 5282 (40 and 35 in),
+   link 13px below it. Hairline above: Figma 5193, renders on row 5192 */
 .stories { position: relative; display: flex; width: 1160px; height: 146px; margin: 118px 0 0 140px; border-radius: 35px; background: var(--mist); }
 .stories::before { content: ""; position: absolute; left: -1px; top: -55px; width: 1160px; height: 1px; background: rgba(0, 0, 0, .12); }
-.stories::after { content: ""; position: absolute; left: 578px; top: 29px; width: 1px; height: 80px; background: rgba(0, 0, 0, .34); }
-.story { display: flex; flex-direction: column; align-items: flex-start; }
-.story h3 { font: 700 23px/30px var(--slab); text-transform: uppercase; color: var(--deep-navy); }
-.story--a { width: 580px; padding: 35px 0 0 49px; }
-.story--a h3 { width: 485px; }
-.story--a .read { margin-top: 9px; }
-.story--b { width: 580px; padding: 35px 0 0 41px; }
-.story--b h3 { width: 503px; }
-.story--b .read { margin-top: 5px; }
+.story { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 35px 0 0 40px; }
+.story h3 { width: 1084px; font: 700 23px/30px var(--slab); text-transform: uppercase; color: var(--deep-navy); }
+.story .read { margin-top: 13px; }
 .read { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 15px; line-height: 23px; color: var(--signal-red); white-space: nowrap; }
 .read svg { width: 16px; height: 16px; }
 
