@@ -58,7 +58,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px;
   font: 600 14px/21px var(--sans); white-space: nowrap; }
 .btn svg { width: 16px; height: 16px; flex: none; }
-.btn--red { background: var(--signal-red); color: var(--white); }
+.btn--red { border: 2px solid var(--signal-red); background: var(--signal-red); color: var(--white); }   /* 2026-12-21: red stroke like Figma, same 47px height as the outline button */
 .btn--ghost { border: 2px solid var(--white); color: var(--white); }
 
 /* Photos: Figma image adjustments as CSS filters, "Era tint" as a Color-blend layer */

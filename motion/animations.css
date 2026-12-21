@@ -116,7 +116,7 @@
   opacity: 0;
   transition: opacity var(--btn-ease);
 }
-.js .btn--ghost::after { inset: -2px; }   /* covers the 2px border too, like the live outline buttons */
+.js .btn--red::after, .js .btn--ghost::after { inset: -2px; }   /* covers the 2px border too, like the live outline buttons */
 .js .btn--ghost { --hover-fill: var(--white); --hover-fg: var(--signal-red); }
 .js .next .btn--red { --hover-fill: var(--deep-navy); }
 .js .btn:focus-visible { color: var(--hover-fg); filter: brightness(.9) contrast(1.2); }
